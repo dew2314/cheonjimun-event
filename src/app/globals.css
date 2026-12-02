@@ -1,26 +1,29 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * 디자인 토큰 (라이트 전용)
+ * 시안 기준 초안이라 퍼블리싱하면서 값이 조정될 수 있음
+ */
+@theme {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #1c1a33; /* 제목·본문 강조 */
+  --color-ink-muted: #5c5a70; /* 보조 텍스트 */
+  --color-line: #dcd8ee; /* 테두리 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-50: #f4f1fd; /* 카드·섹션 배경 */
+  --color-brand-100: #e6e0fa;
+  --color-brand-500: #7b5cd6; /* 강조 텍스트·아이콘 */
+  --color-brand-600: #6a4cc7; /* CTA 버튼 */
+
+  --color-accent: #f6c744; /* 포인트 노랑 */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  word-break: keep-all;
 }

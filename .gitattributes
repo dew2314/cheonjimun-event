@@ -1,0 +1,7 @@
+# OS와 상관없이 저장소·작업 디렉터리 모두 LF로 통일 (CI는 Linux에서 실행)
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.woff2 binary

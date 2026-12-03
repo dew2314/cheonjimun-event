@@ -3,27 +3,68 @@
 
 /*
  * 디자인 토큰 (라이트 전용)
- * 시안 기준 초안이라 퍼블리싱하면서 값이 조정될 수 있음
+ * - brand: 천지문 앱의 보라 계열. 600 이상은 흰 배경 위 텍스트 대비 4.5:1 이상
+ * - accent: 이벤트 강조(배지·D-day·시선 포인트)에만 사용하는 노랑
  */
 @theme {
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  --color-ink: #1c1a33; /* 제목·본문 강조 */
-  --color-ink-muted: #5c5a70; /* 보조 텍스트 */
-  --color-line: #dcd8ee; /* 테두리 */
+  --color-ink: #1b1838; /* 제목·본문 강조 */
+  --color-ink-muted: #5d5a73; /* 보조 텍스트 */
+  --color-ink-subtle: #8a879c; /* 플레이스홀더·캡션 */
+  --color-line: #e3dff2; /* 기본 테두리 */
+  --color-line-strong: #cfc8ea; /* 입력칸 테두리 */
 
-  --color-brand-50: #f4f1fd; /* 카드·섹션 배경 */
-  --color-brand-100: #e6e0fa;
-  --color-brand-500: #7b5cd6; /* 강조 텍스트·아이콘 */
-  --color-brand-600: #6a4cc7; /* CTA 버튼 */
+  --color-brand-50: #f6f3ff;
+  --color-brand-100: #ece6ff;
+  --color-brand-200: #d9cdff;
+  --color-brand-300: #b9a6f7;
+  --color-brand-500: #7254e0;
+  --color-brand-600: #5f41cc; /* CTA·강조 텍스트 */
+  --color-brand-700: #4c33a8; /* CTA hover */
 
-  --color-accent: #f6c744; /* 포인트 노랑 */
+  --color-accent-100: #fff3cc;
+  --color-accent-400: #ffc933;
+  --color-accent-700: #8a5a00; /* 노랑 배경 위 텍스트 */
+
+  --color-danger: #d43d3d;
+  --color-danger-50: #fff1f1;
+
+  --shadow-card: 0 1px 2px rgb(27 24 56 / 0.04), 0 12px 32px -8px rgb(76 51 168 / 0.14);
+  --shadow-float: 0 20px 48px -12px rgb(76 51 168 / 0.28);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+  }
 }
 
 body {
   background: #ffffff;
   color: var(--color-ink);
   word-break: keep-all;
+}
+
+/* 모션을 줄이도록 설정한 사용자에게는 애니메이션을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

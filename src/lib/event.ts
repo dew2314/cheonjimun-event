@@ -4,6 +4,7 @@ export const EVENT = {
   startsAt: new Date("2026-12-01T00:00:00+09:00"),
   endsAt: new Date("2026-12-31T23:59:59+09:00"),
   periodLabel: "12.01 ~ 12.31",
+  periodFullLabel: "2026.12.01 ~ 2026.12.31",
   target: "고1 ~ N수",
 } as const;
 

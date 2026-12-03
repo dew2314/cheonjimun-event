@@ -1,5 +1,13 @@
 import { APP_STORE_URL } from "@/lib/event";
 
+const NAV_ITEMS = [
+  { href: "#event-info", label: "이벤트 안내" },
+  { href: "#features", label: "서비스 소개" },
+];
+
+const navLink =
+  "rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none";
+
 export function SiteHeader() {
   return (
     <header className="relative z-10">
@@ -13,14 +21,17 @@ export function SiteHeader() {
           </span>
           천지문
         </a>
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
-        >
-          앱 다운로드
-        </a>
+        <nav aria-label="주요 메뉴" className="flex items-center gap-1">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} className={`hidden sm:inline-flex ${navLink}`}>
+              {item.label}
+            </a>
+          ))}
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={navLink}>
+            앱 다운로드
+            <span className="sr-only">(새 창에서 열림)</span>
+          </a>
+        </nav>
       </div>
     </header>
   );

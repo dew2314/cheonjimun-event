@@ -1,4 +1,9 @@
+import { EventInfo } from "@/components/landing/event-info";
+import { Features } from "@/components/landing/features";
+import { FinalCta } from "@/components/landing/final-cta";
 import { Hero } from "@/components/landing/hero";
+import { MobileApplyBar } from "@/components/landing/mobile-apply-bar";
+import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 
 export default function Home() {
@@ -15,7 +20,12 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
+        <EventInfo />
+        <Features />
+        <FinalCta />
       </main>
+      <SiteFooter />
+      <MobileApplyBar />
     </>
   );
 }

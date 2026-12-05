@@ -1,11 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
+import { POP_ON_SHOW, RISE_ON_SHOW, animationDelay as delay } from "./motion";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
-
-const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
-const appear = "motion-safe:opacity-0 motion-safe:group-data-shown:animate-rise-in";
-const popAppear = "motion-safe:opacity-0 motion-safe:group-data-shown:animate-pop-in";
 
 export function Features() {
   return (
@@ -168,7 +165,7 @@ function CompareVisual() {
             {findings.map((finding, index) => (
               <li
                 key={index}
-                className={`rounded-xl bg-brand-50 px-3.5 py-2.5 text-[14px] leading-snug text-ink-muted ${appear}`}
+                className={`rounded-xl bg-brand-50 px-3.5 py-2.5 text-[14px] leading-snug text-ink-muted ${RISE_ON_SHOW}`}
                 style={delay(300 + index * 250)}
               >
                 {finding}
@@ -222,7 +219,7 @@ function StreakVisual() {
           <span
             className={`flex size-8 items-center justify-center rounded-full text-[11px] font-bold ${
               i < done
-                ? `bg-brand-500 text-white ${popAppear}`
+                ? `bg-brand-500 text-white ${POP_ON_SHOW}`
                 : i === done
                   ? "border-2 border-dashed border-brand-300 bg-white text-brand-500"
                   : "bg-white text-ink-subtle"

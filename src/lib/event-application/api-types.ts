@@ -1,4 +1,4 @@
-import type { EventApplicationField } from "./schema";
+import type { FieldErrors } from "./schema";
 import type { WeaknessCard } from "./weakness-card";
 
 /**
@@ -26,7 +26,7 @@ export type ApiErrorResponse = {
   error: {
     code: ApiErrorCode;
     message: string;
-    /** VALIDATION_ERROR일 때만: 필드별 첫 번째 에러 메시지 */
-    fields?: Partial<Record<EventApplicationField, string>>;
+    /** VALIDATION_ERROR·ALREADY_APPLIED일 때: 필드별 에러 메시지 (폼의 해당 칸 아래에 표시) */
+    fields?: FieldErrors;
   };
 };

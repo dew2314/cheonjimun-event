@@ -35,15 +35,13 @@ export const eventApplicationSchema = z.object({
   agreedToPrivacy: z.literal(true, { error: "개인정보 수집·이용에 동의해주세요." }),
 });
 
-export type EventApplicationInput = z.input<typeof eventApplicationSchema>;
 export type EventApplication = z.output<typeof eventApplicationSchema>;
 export type EventApplicationField = keyof EventApplication;
+export type FieldErrors = Partial<Record<EventApplicationField, string>>;
 
 /** 필드별로 첫 번째 에러 메시지만 모은다. (폼에서 필드 아래에 한 줄씩 보여주기 위함) */
-export function toFieldErrors(
-  error: z.ZodError,
-): Partial<Record<EventApplicationField, string>> {
-  const fields: Partial<Record<EventApplicationField, string>> = {};
+export function toFieldErrors(error: z.ZodError): FieldErrors {
+  const fields: FieldErrors = {};
   for (const issue of error.issues) {
     const key = issue.path[0];
     if (typeof key === "string" && key in eventApplicationSchema.shape) {

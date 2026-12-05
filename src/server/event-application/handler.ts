@@ -4,7 +4,7 @@ import type {
   ApplicationSuccessResponse,
 } from "@/lib/event-application/api-types";
 import {
-  type EventApplicationField,
+  type FieldErrors,
   eventApplicationSchema,
   toFieldErrors,
 } from "@/lib/event-application/schema";
@@ -14,6 +14,8 @@ import type { ApplicationRepository } from "./repository";
 
 /** 신청 폼 본문은 수백 바이트 수준이라 넉넉하게 잡은 상한 */
 export const MAX_BODY_BYTES = 4 * 1024;
+
+const ALREADY_APPLIED_MESSAGE = "이미 신청한 이메일이에요.";
 
 type Dependencies = {
   repository: ApplicationRepository;
@@ -64,8 +66,8 @@ export function createEventApplicationHandler({
 
       const saved = await repository.save({ ...application, id, appliedAt });
       if (!saved.ok) {
-        return errorResponse(409, "ALREADY_APPLIED", "이미 신청한 이메일이에요.", {
-          email: "이미 신청한 이메일이에요.",
+        return errorResponse(409, "ALREADY_APPLIED", ALREADY_APPLIED_MESSAGE, {
+          email: ALREADY_APPLIED_MESSAGE,
         });
       }
 
@@ -109,7 +111,7 @@ function errorResponse(
   status: number,
   code: ApiErrorCode,
   message: string,
-  fields?: Partial<Record<EventApplicationField, string>>,
+  fields?: FieldErrors,
 ): Response {
   const body: ApiErrorResponse = { error: { code, message, ...(fields && { fields }) } };
   return Response.json(body, { status });

@@ -2,6 +2,8 @@
 
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 
+import { CheckIcon, ChevronIcon } from "../ui/icons";
+
 export type ListboxOption = { value: string; label: string };
 
 /**
@@ -125,20 +127,9 @@ export function Listbox({
         <span className={`truncate ${selected ? "text-ink" : "text-ink-subtle"}`}>
           {selected?.label ?? placeholder}
         </span>
-        <svg
-          viewBox="0 0 20 20"
-          className={`size-5 shrink-0 text-ink-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-          fill="none"
-          aria-hidden
-        >
-          <path
-            d="m6 8 4 4 4-4"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <ChevronIcon
+          className={`shrink-0 text-ink-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       <ul
@@ -167,17 +158,7 @@ export function Listbox({
               } ${isSelected ? "font-semibold text-brand-600" : "text-ink"}`}
             >
               {option.label}
-              {isSelected && (
-                <svg viewBox="0 0 16 16" className="size-4 shrink-0" fill="none" aria-hidden>
-                  <path
-                    d="m3.5 8.5 3 3 6-7"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              )}
+              {isSelected && <CheckIcon className="shrink-0" />}
             </li>
           );
         })}

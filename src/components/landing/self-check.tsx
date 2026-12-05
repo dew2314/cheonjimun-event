@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { CheckIcon } from "../ui/icons";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
@@ -98,20 +99,7 @@ export function SelfCheck() {
                   className="group/item flex w-full items-center gap-4 rounded-[20px] border border-line bg-white p-5 text-left shadow-card transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-300 focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:outline-none active:scale-[0.99] aria-pressed:border-brand-500 aria-pressed:bg-brand-50 sm:p-6"
                 >
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-line-strong bg-white transition-colors group-aria-pressed/item:border-brand-600 group-aria-pressed/item:bg-brand-600">
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="size-4 text-white opacity-0 transition-opacity group-aria-pressed/item:opacity-100"
-                      fill="none"
-                      aria-hidden
-                    >
-                      <path
-                        d="m3.5 8.5 3 3 6-7"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <CheckIcon className="text-white opacity-0 transition-opacity group-aria-pressed/item:opacity-100" />
                   </span>
                   <span className="text-[16px] font-semibold text-ink sm:text-[17px]">
                     {symptom}

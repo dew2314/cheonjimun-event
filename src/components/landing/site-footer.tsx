@@ -1,11 +1,16 @@
 import { APP_STORE_URL } from "@/lib/event";
 
+import { BrandIcon } from "./brand-icon";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-brand-50/60 pb-28 lg:pb-0">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[16px] font-extrabold text-ink">천지문</p>
+          <p className="flex items-center gap-2 text-[16px] font-extrabold text-ink">
+            <BrandIcon className="size-7" />
+            천지문
+          </p>
           <a
             href={APP_STORE_URL}
             target="_blank"

@@ -1,5 +1,7 @@
 import { APP_STORE_URL } from "@/lib/event";
 
+import { BrandIcon } from "./brand-icon";
+
 const NAV_ITEMS = [
   { href: "#event-info", label: "이벤트 안내" },
   { href: "#features", label: "서비스 소개" },
@@ -16,9 +18,7 @@ export function SiteHeader() {
           href="#top"
           className="flex items-center gap-2 rounded-md text-[17px] font-extrabold tracking-tight text-ink focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
         >
-          <span className="flex size-7 items-center justify-center rounded-lg bg-brand-600 text-[13px] text-white">
-            천
-          </span>
+          <BrandIcon className="size-8" />
           천지문
         </a>
         <nav aria-label="주요 메뉴" className="flex items-center gap-1">

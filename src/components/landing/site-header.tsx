@@ -5,6 +5,7 @@ import { BrandIcon } from "./brand-icon";
 const NAV_ITEMS = [
   { href: "#event-info", label: "이벤트 안내" },
   { href: "#features", label: "서비스 소개" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 const navLink =
@@ -12,7 +13,7 @@ const navLink =
 
 export function SiteHeader() {
   return (
-    <header className="relative z-10">
+    <header className="sticky top-0 z-30 border-b border-white/60 bg-white/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"

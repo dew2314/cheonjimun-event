@@ -1,17 +1,63 @@
+import type { ReactNode } from "react";
+
 import { EVENT } from "@/lib/event";
 
+import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-const STEPS = [
+const STEPS: { title: string; description: string; icon: ReactNode }[] = [
   {
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M15.5 4.5 19.5 8.5 9 19H5v-4L15.5 4.5Z" />
+        <path d="m13 7 4 4" />
+      </svg>
+    ),
     title: "신청 폼 작성",
     description: "닉네임, 이메일과 자주 틀리는 영역·문항 유형을 골라요.",
   },
   {
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="4" y="3.5" width="16" height="17" rx="3" />
+        <path d="M8 9h8M8 13h5" />
+      </svg>
+    ),
     title: "약점 카드 바로 확인",
     description: "신청하자마자 왜 틀리는지와 읽기 팁이 담긴 카드를 받아요.",
   },
   {
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+        <path d="M9.5 9.5s1-1.5 2.5-1.5 2.5 1.5 2.5 1.5-1 1.5-2.5 1.5-2.5-1.5-2.5-1.5Z" />
+        <path d="M11 18.5h2" />
+      </svg>
+    ),
     title: "앱에서 시선 리포트",
     description: "천지문 앱으로 지문을 읽으며 내 시선이 머문 곳을 확인해요.",
   },
@@ -20,13 +66,7 @@ const STEPS = [
 const DETAILS = [
   { label: "기간", value: EVENT.periodFullLabel },
   { label: "대상", value: `비문학이 막막한 ${EVENT.target} 수험생` },
-  { label: "혜택", value: "참여자 전원 나만의 약점 카드 즉시 발급" },
-];
-
-const NOTICES = [
-  "이메일 1개당 1회만 신청할 수 있어요.",
-  "입력한 정보는 이벤트 안내에만 사용하고, 종료 후 파기해요.",
-  "이벤트 일정과 내용은 사정에 따라 바뀔 수 있어요.",
+  { label: "혜택", value: "참여자 전원 약점 카드 즉시 발급" },
 ];
 
 export function EventInfo() {
@@ -34,71 +74,64 @@ export function EventInfo() {
     <section
       id="event-info"
       aria-labelledby="event-info-title"
-      className="scroll-mt-4 pt-8 pb-24 sm:pt-12 sm:pb-32"
+      className="scroll-mt-16 bg-brand-50/70 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="event-info-title"
           eyebrow="이벤트 안내"
-          title="신청 전, 이것만 확인하세요"
+          title="참여는 이렇게 간단해요"
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          {/* 참여 방법 */}
-          <div className="rounded-[28px] border border-line bg-white p-6 shadow-card sm:p-8">
-            <h3 className="text-[18px] font-bold text-ink">참여 방법</h3>
-            <ol className="mt-6 space-y-6">
-              {STEPS.map((step, index) => (
-                <li key={step.title} className="relative flex gap-4">
-                  {index < STEPS.length - 1 && (
-                    <span
-                      aria-hidden
-                      className="absolute top-10 bottom-[-20px] left-[19px] w-0.5 rounded-full bg-brand-100"
-                    />
-                  )}
-                  <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[15px] font-bold text-white">
-                    {index + 1}
-                  </span>
-                  <div className="pt-1.5">
-                    <p className="text-[16px] font-bold text-ink">{step.title}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
-                      {step.description}
-                    </p>
+        <ol className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-14">
+          {STEPS.map((step, index) => (
+            <li key={step.title} className="relative">
+              <Reveal delay={index * 120} className="h-full">
+                <div className="h-full rounded-[28px] border border-line bg-white p-6 shadow-card sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+                      {step.icon}
+                    </span>
+                    <span className="text-[13px] font-extrabold tracking-wide text-brand-300">
+                      STEP {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* 이벤트 정보 */}
-          <div className="flex flex-col rounded-[28px] bg-brand-50 p-6 sm:p-8">
-            <h3 className="text-[18px] font-bold text-ink">이벤트 정보</h3>
-            <dl className="mt-5 divide-y divide-brand-100">
-              {DETAILS.map((item) => (
-                <div key={item.label} className="flex gap-4 py-3.5 first:pt-0">
-                  <dt className="w-10 shrink-0 text-[14px] font-semibold text-brand-600">
-                    {item.label}
-                  </dt>
-                  <dd className="text-[15px] font-medium text-ink">{item.value}</dd>
+                  <p className="mt-5 text-[19px] font-bold text-ink">{step.title}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+                    {step.description}
+                  </p>
                 </div>
-              ))}
-            </dl>
+              </Reveal>
+              {index < STEPS.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute top-1/2 -right-[18px] z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-brand-600 shadow-card md:flex"
+                >
+                  <svg viewBox="0 0 16 16" className="size-4" fill="none">
+                    <path
+                      d="m6 3.5 4.5 4.5L6 12.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
 
-            <div className="mt-6 rounded-2xl bg-white/80 p-4 lg:mt-auto">
-              <p className="text-[13px] font-bold text-ink">유의사항</p>
-              <ul className="mt-2 space-y-1.5">
-                {NOTICES.map((notice) => (
-                  <li
-                    key={notice}
-                    className="flex gap-2 text-[13px] leading-relaxed text-ink-muted before:mt-2 before:size-1 before:shrink-0 before:rounded-full before:bg-ink-subtle"
-                  >
-                    {notice}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+        <Reveal className="mt-5">
+          <dl className="grid grid-cols-1 divide-y divide-line rounded-[28px] border border-line bg-white px-6 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-0 md:py-6">
+            {DETAILS.map((item) => (
+              <div key={item.label} className="py-4 md:px-8 md:py-0">
+                <dt className="text-[13px] font-semibold text-brand-600">{item.label}</dt>
+                <dd className="mt-1 text-[16px] font-bold text-ink">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );

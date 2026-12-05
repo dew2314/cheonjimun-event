@@ -1,8 +1,9 @@
+import { BrandIcon } from "./brand-icon";
 import { DdayBadge } from "./dday-badge";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="final-cta-title" className="py-24 sm:py-28">
+    <section aria-labelledby="final-cta-title" className="pb-20 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-14 text-center sm:px-12 sm:py-16">
           <div
@@ -10,6 +11,7 @@ export function FinalCta() {
             className="pointer-events-none absolute -top-24 left-1/2 size-[420px] -translate-x-1/2 rounded-full bg-brand-500/40 blur-[100px]"
           />
           <div className="relative">
+            <BrandIcon className="mx-auto mb-6 size-14 rotate-[-6deg] rounded-2xl shadow-float" />
             <DdayBadge tone="light" />
             <h2
               id="final-cta-title"

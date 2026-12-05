@@ -1,9 +1,12 @@
+import { CardShowcase } from "@/components/landing/card-showcase";
 import { EventInfo } from "@/components/landing/event-info";
+import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { FinalCta } from "@/components/landing/final-cta";
 import { Hero } from "@/components/landing/hero";
 import { MobileApplyBar } from "@/components/landing/mobile-apply-bar";
 import { SiteFooter } from "@/components/landing/site-footer";
+import { SelfCheck } from "@/components/landing/self-check";
 import { SiteHeader } from "@/components/landing/site-header";
 
 export default function Home() {
@@ -20,8 +23,11 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <EventInfo />
+        <SelfCheck />
         <Features />
+        <CardShowcase />
+        <EventInfo />
+        <Faq />
         <FinalCta />
       </main>
       <SiteFooter />

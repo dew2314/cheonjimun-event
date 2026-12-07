@@ -1,4 +1,4 @@
-import { POP_ON_SHOW, RISE_ON_SHOW, animationDelay as delay } from "./motion";
+import { POP_ON_SHOW, RISE_ON_SHOW, UNVEIL_ON_SHOW, animationDelay as delay } from "./motion";
 
 /**
  * 히어로 일러스트: 지문을 읽는 시선이 순서대로 찍히고, 되돌아 읽은 경로가 그려진 뒤
@@ -131,13 +131,13 @@ export function HeroVisual() {
         </svg>
 
         <span
-          className={`absolute top-[30%] right-4 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-semibold text-white shadow-float sm:top-[34%] sm:right-6 ${RISE_ON_SHOW}`}
+          className={`absolute top-[30%] right-4 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-semibold text-white shadow-float sm:top-[34%] sm:right-6 ${UNVEIL_ON_SHOW}`}
           style={delay(1900)}
         >
           되돌아 읽기 3회
         </span>
         <span
-          className={`absolute top-[64%] left-[34%] rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-ink shadow-float ring-1 ring-line ${RISE_ON_SHOW}`}
+          className={`absolute top-[64%] left-[34%] rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-ink shadow-float ring-1 ring-line ${UNVEIL_ON_SHOW}`}
           style={delay(2300)}
         >
           이 문장에서 <b className="text-brand-600">4.2초</b> 머묾
@@ -145,7 +145,7 @@ export function HeroVisual() {
       </div>
 
       <div
-        className={`absolute right-2 -bottom-2 w-[min(68%,260px)] sm:-right-6 sm:-bottom-4 ${RISE_ON_SHOW}`}
+        className={`absolute right-2 -bottom-2 w-[min(68%,260px)] sm:-right-6 sm:-bottom-4 ${UNVEIL_ON_SHOW}`}
         style={delay(2700)}
       >
         <div className="rotate-[3deg] rounded-2xl border border-brand-200 bg-white p-4 shadow-float">

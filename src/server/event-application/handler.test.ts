@@ -171,8 +171,8 @@ describe("POST /api/event-applications", () => {
       expect(response.status).toBe(422);
       const { error } = await readError(response);
       expect(error.fields).toEqual({
-        area: "취약 영역을 선택해주세요.",
-        questionType: "문항 유형을 선택해주세요.",
+        area: "자주 틀리는 영역을 선택해주세요.",
+        questionType: "자주 틀리는 문항 유형을 선택해주세요.",
       });
     });
 

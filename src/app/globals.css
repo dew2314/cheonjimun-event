@@ -13,7 +13,7 @@
 
   --color-ink: #1b1838; /* 제목·본문 강조 */
   --color-ink-muted: #5d5a73; /* 보조 텍스트 */
-  --color-ink-subtle: #8a879c; /* 플레이스홀더·캡션 */
+  --color-ink-subtle: #6e6b82; /* 플레이스홀더·캡션 (흰·연보라 배경 대비 4.5:1 이상) */
   --color-line: #e3dff2; /* 기본 테두리 */
   --color-line-strong: #cfc8ea; /* 입력칸 테두리 */
 
@@ -38,6 +38,7 @@
   --animate-pop: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-rise-in: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-unveil: unveil 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-draw: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-grow-x: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -72,6 +73,17 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  /* 투명도 대신 잘라내기로 드러내 등장 중에도 글자 명도 대비가 떨어지지 않게 한다 */
+  @keyframes unveil {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 10px;
+    }
+    to {
+      clip-path: inset(-80px);
+      translate: 0 0;
     }
   }
   @keyframes draw {

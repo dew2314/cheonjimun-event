@@ -5,14 +5,24 @@ const title = "천지문 × 내 비문학 약점 찾기 챌린지";
 const description =
   "닉네임과 이메일만으로 챌린지에 신청하고, 나만의 비문학 약점 카드를 받아보세요.";
 
-// OG 이미지 절대 URL 기준: Vercel에서는 프로덕션·프리뷰 도메인, 그 외에는 로컬 주소
-const vercelHost =
-  process.env.VERCEL_ENV === "production"
-    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : (process.env.VERCEL_BRANCH_URL ?? process.env.VERCEL_URL);
+const PRODUCTION_URL = "https://cheonjimun-event.vercel.app";
+
+/**
+ * OG 이미지 절대 URL의 기준 주소.
+ * GitHub Actions에서 `vercel build`로 빌드하면 Vercel 시스템 환경 변수가 없을 수 있으므로,
+ * 프리뷰 주소를 알 수 있을 때만 그 주소를 쓰고 나머지 프로덕션 빌드는 프로덕션 주소로 고정한다.
+ */
+function resolveSiteUrl(): string {
+  const previewHost =
+    process.env.VERCEL_ENV === "preview"
+      ? (process.env.VERCEL_BRANCH_URL ?? process.env.VERCEL_URL)
+      : undefined;
+  if (previewHost) return `https://${previewHost}`;
+  return process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000";
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
+  metadataBase: new URL(resolveSiteUrl()),
   title,
   description,
   icons: {

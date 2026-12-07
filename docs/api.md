@@ -49,7 +49,7 @@
 ### 요청 예시
 
 ```bash
-curl -X POST https://<배포 도메인>/api/event-applications \
+curl -X POST https://cheonjimun-event.vercel.app/api/event-applications \
   -H "Content-Type: application/json" \
   -d '{
     "nickname": "비문학도전러",

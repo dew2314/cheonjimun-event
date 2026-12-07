@@ -28,9 +28,9 @@ export const eventApplicationSchema = z.object({
     .max(EMAIL_MAX, "이메일이 너무 길어요.")
     .pipe(z.email("이메일 형식을 확인해주세요.")),
 
-  area: z.enum(AREA_VALUES, { error: "취약 영역을 선택해주세요." }),
+  area: z.enum(AREA_VALUES, { error: "자주 틀리는 영역을 선택해주세요." }),
 
-  questionType: z.enum(QUESTION_TYPE_VALUES, { error: "문항 유형을 선택해주세요." }),
+  questionType: z.enum(QUESTION_TYPE_VALUES, { error: "자주 틀리는 문항 유형을 선택해주세요." }),
 
   agreedToPrivacy: z.literal(true, { error: "개인정보 수집·이용에 동의해주세요." }),
 });

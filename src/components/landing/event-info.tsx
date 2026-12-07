@@ -92,7 +92,7 @@ export function EventInfo() {
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                       {step.icon}
                     </span>
-                    <span className="text-[13px] font-extrabold tracking-wide text-brand-300">
+                    <span className="text-[13px] font-extrabold tracking-wide text-brand-500">
                       STEP {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>

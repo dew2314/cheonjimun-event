@@ -1,36 +1,185 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 천지문 × 내 비문학 약점 찾기 챌린지
 
-## Getting Started
+시선추적 비문학 학습 앱 **천지문**의 이벤트 랜딩 페이지와 이벤트 신청 기능입니다.
 
-First, run the development server:
+- 배포 주소: https://cheonjimun-event.vercel.app
+- API 명세: [docs/api.md](docs/api.md)
+- QA 리포트: [docs/qa-report.md](docs/qa-report.md) ([PDF](docs/qa-report.pdf))
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| 데스크톱 | 모바일 |
+| --- | --- |
+| <img src="docs/screenshots/desktop.png" alt="데스크톱 첫 화면" width="560"> | <img src="docs/screenshots/mobile.png" alt="모바일 첫 화면" width="220"> |
+
+---
+
+## 1. 의도
+
+### 타깃 사용자
+
+**비문학에서 점수가 새는 고1 ~ N수 수험생**입니다.
+
+이 사용자들은 "지문은 다 읽었는데 왜 틀리는지 모르겠다"는 답답함을 갖고 있습니다. 채점 결과는 맞았는지 틀렸는지만 알려줄 뿐, 어디서 흔들렸는지는 알려주지 않습니다. 천지문은 문제를 푸는 동안 **시선이 어디에 머물렀는지**를 기록해 그 이유를 보여주는 앱입니다. 이 페이지는 그 차이를 짧게 체감시키고 신청으로 이어지게 하는 것을 목표로 했습니다.
+
+### 톤
+
+- **공감하는 선배의 말투.** 수험생이 실제로 하는 말("지문을 다 읽었는데, 선지를 보면 다시 지문을 뒤적여요")로 문제를 꺼내고, 해요체로 짧게 말합니다.
+- **과장하지 않기.** "성적 수직 상승" 같은 약속 대신, 내 약점이 무엇인지 알려준다는 구체적인 보상만 말합니다.
+- **차분하고 깔끔한 화면.** 앱의 보라색을 기본으로 하고, 노란색은 이벤트 강조(배지, D-day, 시선 포인트)에만 씁니다. 공부 앱이라 화려한 장식보다 읽기 편한 화면을 우선했습니다.
+
+### 페이지 흐름
+
+| 순서 | 섹션 | 역할 |
+| --- | --- | --- |
+| 1 | 히어로 + 신청 폼 | "읽었는데 왜 틀릴까?"로 문제를 꺼내고, 첫 화면에서 바로 신청할 수 있게 함 |
+| 2 | 30초 셀프 체크 | 4가지 읽기 습관 중 해당하는 것을 눌러 보며 "내 얘기"라고 느끼게 함 |
+| 3 | 왜 천지문일까? | 같은 오답이라도 채점과 시선 리포트가 주는 정보가 다르다는 것을 비교로 보여줌 |
+| 4 | 약점 카드 예시 | 신청하면 받는 보상을 미리 보여줌 |
+| 5 | 이벤트 안내 | 기간, 대상, 참여 방법(STEP 1~3) |
+| 6 | FAQ | 신청 전 궁금할 질문(참여 대상, 카드가 만들어지는 방식, 별도 장비 필요 여부, 개인정보 관리)에 답함 |
+| 7 | 마지막 CTA | 끝까지 읽은 사용자를 다시 신청으로 안내 |
+
+### 주요 결정과 이유
+
+| 결정 | 이유 |
+| --- | --- |
+| 신청 폼을 첫 화면에 배치 | 신청이 1분이면 끝나는 가벼운 이벤트라, 설득이 필요 없는 사용자는 바로 신청할 수 있어야 합니다. 모바일에서는 폼을 지나치면 하단에 신청 버튼 바가 나타납니다. |
+| 신청 즉시 약점 카드를 보여줌 | "신청 완료" 문구만 보여주면 보상이 없습니다. 고른 영역과 문항 유형에 맞는 카드(20가지 조합)를 바로 보여주고, 더 자세한 분석은 앱으로 이어지게 했습니다. |
+| 입력 항목은 5개만 | 닉네임, 이메일, 자주 틀리는 영역, 문항 유형, 개인정보 동의. 약점 카드를 만드는 데 꼭 필요한 정보만 받습니다. |
+| 이메일 도메인 선택 | 모바일에서 `@`와 도메인을 직접 치는 수고와 오타를 줄입니다. 목록에 없으면 직접 입력할 수 있고, 아이디 칸에 전체 주소를 붙여넣어도 자동으로 나뉩니다. |
+| 드롭다운을 직접 구현 | 기본 `<select>` 목록은 사이트 디자인을 적용할 수 없습니다. WAI-ARIA combobox 패턴으로 만들어 키보드와 스크린 리더에서도 동작하게 했습니다. |
+| 절제된 모션 | 스크롤할 때 요소가 한 번 나타나는 정도로만 쓰고, 시선 이동 경로처럼 의미 있는 곳에만 애니메이션을 넣었습니다. 모션 줄이기 설정을 켠 사용자에게는 모두 꺼집니다. |
+| 접근성 기준 충족 | 텍스트 명도 대비 4.5:1 이상, 키보드만으로 전체 이용 가능, 에러가 나면 해당 칸으로 포커스 이동. Lighthouse 접근성 100점 ([QA 리포트](docs/qa-report.md)). |
+
+---
+
+## 2. API 설계
+
+`POST /api/event-applications` 하나로 신청을 받고, 성공하면 약점 카드를 함께 돌려줍니다. 자세한 요청·응답 형식은 [docs/api.md](docs/api.md)에 있습니다.
+
+```
+요청 ─▶ JSON 형식 확인(415) ─▶ 크기 확인(413) ─▶ JSON 파싱(400) ─▶ 값 검증(422) ─▶ 중복 확인 + 저장(409) ─▶ 201 + 약점 카드
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 상태 | 코드 | 상황 |
+| --- | --- | --- |
+| 201 | — | 신청 성공. 신청 ID, 닉네임, 신청 시각, 약점 카드 반환 |
+| 400 | `INVALID_JSON` | 본문을 JSON으로 읽을 수 없음 |
+| 409 | `ALREADY_APPLIED` | 이미 신청한 이메일 |
+| 413 | `PAYLOAD_TOO_LARGE` | 본문이 4KB 초과 |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type`이 JSON이 아님 |
+| 422 | `VALIDATION_ERROR` | 값이 규칙에 맞지 않음. `fields`에 필드별 메시지 포함 |
+| 500 | `INTERNAL_ERROR` | 예상하지 못한 오류. 내부 정보는 응답에 넣지 않고 서버 로그에만 남김 |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 설계 포인트
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **클라이언트와 서버가 같은 검증 스키마를 사용합니다.** zod 스키마 하나(`src/lib/event-application/schema.ts`)로 폼과 API가 같은 규칙과 메시지를 씁니다. 서버가 돌려준 `fields`를 폼이 그대로 각 칸 아래에 표시합니다.
+- **400과 422를 구분합니다.** "요청을 읽을 수 없음"과 "읽었지만 값이 틀림"은 클라이언트가 대응하는 방식이 다르기 때문입니다.
+- **이메일을 정규화한 뒤 중복을 판단합니다.** 공백을 지우고 소문자로 바꿔 `A@b.com`과 `a@b.com`을 같은 이메일로 봅니다.
+- **중복 확인과 저장을 한 번에 처리합니다.** 확인과 저장 사이에 같은 이메일이 끼어드는 경쟁 조건을 막습니다. DB로 바꾸면 unique 제약이 같은 역할을 합니다.
+- **저장소를 인터페이스로 분리했습니다.** 과제 조건에 따라 메모리 저장소를 쓰지만, 핸들러는 `ApplicationRepository` 인터페이스에만 의존합니다. DB로 바꿀 때 핸들러 코드는 고치지 않아도 됩니다.
+- **핸들러에 의존성을 주입합니다.** 저장소, 현재 시각, ID 생성기를 바깥에서 넘겨받아 테스트에서 결과를 고정하고 저장소 장애도 재현합니다.
 
-## Learn More
+### 테스트
 
-To learn more about Next.js, take a look at the following resources:
+| 파일 | 검증 내용 |
+| --- | --- |
+| `handler.test.ts` | 성공과 정규화, 중복 신청, 필드별 검증과 경계값, 415·413·400, 저장소 오류 시 500과 내부 정보 미노출 |
+| `weakness-card.test.ts` | 영역 × 문항 유형 20개 조합의 카드 생성 |
+| `route.test.ts` | 실제 라우트에 핸들러와 저장소가 연결되어 있는지 |
+| `email.test.ts` | 이메일 아이디·도메인 분리와 조합 |
+| `event.test.ts` | 이벤트 기간에 따른 D-day 계산 (한국 시간 기준) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 한계
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+메모리 저장소라 서버가 다시 시작되면 신청 데이터가 사라집니다. Vercel 같은 서버리스 환경에서는 인스턴스마다 메모리가 따로라, 드물게 같은 이메일의 중복 신청이 통과될 수 있습니다. 실제 서비스에서는 DB의 unique 제약으로 해결합니다.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 3. CI/CD
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Actions에서 검증을 통과한 코드만 Vercel에 배포합니다. 설정은 [.github/workflows/ci.yml](.github/workflows/ci.yml)에 있습니다.
+
+```
+PR 생성·업데이트 ─▶ verify ─▶ preview 배포 ─▶ PR에 프리뷰 주소 댓글
+main에 머지      ─▶ verify ─▶ production 배포
+```
+
+| Job | 실행 시점 | 하는 일 |
+| --- | --- | --- |
+| `verify` | 모든 PR, main push | `lint` → `typecheck` → `test` → `build`. 하나라도 실패하면 배포하지 않음 |
+| `preview` | PR | Vercel 프리뷰 환경에 배포하고 주소를 PR 댓글로 남김. 커밋을 추가하면 새 댓글 대신 기존 댓글을 갱신 |
+| `deploy` | main push | Vercel 프로덕션 환경에 배포 |
+
+- **검증 후 배포.** Vercel 자동 배포 대신 Actions에서 `vercel build` → `vercel deploy --prebuilt`로 배포해, 테스트가 실패한 코드는 배포되지 않습니다.
+- **PR에서 바로 확인.** 리뷰어가 프리뷰 주소로 실제 화면을 보고 머지할 수 있습니다.
+- **같은 브랜치의 이전 실행 취소.** 커밋을 연달아 올리면 이전 실행은 취소하고 최신 커밋만 검증합니다.
+- **안전 장치.** 포크에서 온 PR은 시크릿을 쓸 수 없으므로 프리뷰 배포를 건너뜁니다. 프리뷰 job에는 댓글 작성에 필요한 권한만 줍니다.
+
+필요한 GitHub 시크릿: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
+
+---
+
+## 4. 실행 방법
+
+Node.js 22.12 이상이 필요합니다. 환경 변수 없이 실행됩니다.
+
+```bash
+npm install
+npm run dev        # 개발 서버: http://localhost:3000
+```
+
+| 명령어 | 설명 |
+| --- | --- |
+| `npm run test` | 단위·API 테스트 (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | 타입 검사 |
+| `npm run build` / `npm run start` | 프로덕션 빌드 / 실행 |
+
+> Windows에서는 터미널 경로가 소문자 `c:\`로 시작하면 Vitest가 테스트 파일을 찾지 못할 수 있습니다. `C:\`(대문자)로 시작하는 경로에서 실행해주세요.
+
+---
+
+## 5. 기술 스택과 구조
+
+**Next.js 16** (App Router) · **React 19** · **TypeScript** · **Tailwind CSS v4** · **zod** · **Vitest** · **Vercel** · **Pretendard**
+
+```
+src/
+├─ app/
+│  ├─ page.tsx                        # 랜딩 페이지 (섹션 조립)
+│  ├─ layout.tsx                      # 메타데이터, OG, 파비콘
+│  ├─ opengraph-image.tsx             # 공유 미리보기 이미지 생성
+│  └─ api/event-applications/route.ts # API 라우트 (핸들러와 저장소 연결만)
+├─ components/
+│  ├─ landing/                        # 랜딩 섹션 (서버 컴포넌트 위주)
+│  ├─ application/                    # 신청 폼, 결과 카드 (클라이언트 컴포넌트)
+│  └─ ui/                             # 공용 아이콘
+├─ lib/
+│  ├─ event.ts                        # 이벤트 기간, D-day 계산
+│  └─ event-application/              # 검증 스키마, 선택지, 약점 카드, 응답 타입 (클라이언트·서버 공용)
+└─ server/event-application/          # 요청 처리 핸들러, 저장소
+```
+
+- **화면과 로직 분리.** 클라이언트와 서버가 함께 쓰는 규칙은 `lib`, 서버에서만 쓰는 코드는 `server`에 둡니다. 컴포넌트는 화면만 담당합니다.
+- **필요한 곳에만 클라이언트 컴포넌트.** 랜딩 섹션은 서버 컴포넌트로 만들고, 상호작용이 있는 폼, 셀프 체크, 스크롤 등장 효과에만 클라이언트 코드를 씁니다.
+- **선택지는 한 곳에서 관리.** 영역과 문항 유형 목록(`options.ts`) 하나를 폼 UI, 서버 검증, 약점 카드 생성이 함께 씁니다.
+
+---
+
+## 6. 품질 점검
+
+| | 성능 | 접근성 | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| 데스크톱 | 98 | 100 | 100 | 100 |
+| 모바일 | 74 | 100 | 100 | 100 |
+
+모바일 성능은 웹폰트(전체 전송량의 약 65%)가 느린 4G 기준에서 늦게 받아지는 것이 주된 원인입니다. 분석 내용, 명도 대비 수정, 키보드 탐색, 신청 폼 흐름 점검은 [QA 리포트](docs/qa-report.md)에 근거 이미지와 함께 정리했습니다.
+
+---
+
+## 7. 개선할 점
+
+- **저장소:** 메모리 저장소를 DB로 교체하고 이메일에 unique 제약 적용
+- **폰트:** 페이지에 쓰인 글자만 담은 서브셋 폰트로 바꿔 모바일 첫 화면 표시 시간 단축
+- **악용 방지:** IP 기준 요청 횟수 제한(rate limit) 추가
+- **스크린 리더:** NVDA, VoiceOver로 직접 읽어보는 점검
